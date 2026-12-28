@@ -4,30 +4,63 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#5c1425">
-  <title>Nuestra historia de amor</title>
+  <title>Rusy & Hagi · Nuestra historia de amor</title>
   <style>
     :root { color-scheme: light; --wine:#741d32; --cream:#fff8f0; --ink:#4b2830; }
     * { box-sizing:border-box; }
     body {
-      margin:0; padding:28px 14px 44px; min-height:100vh;
+      margin:0; padding:28px 14px 44px; min-height:100vh; overflow-x:hidden;
       background:radial-gradient(circle at top, #fffaf5 0, #f3dfd2 55%, #ead0c3 100%);
       color:var(--ink); font-family:Georgia, "Times New Roman", serif;
     }
-    main { width:min(760px, 100%); margin:0 auto; }
-    .intro { text-align:center; padding:8px 12px 22px; }
+    main { position:relative; z-index:1; width:min(760px, 100%); margin:0 auto; }
+    .intro { text-align:center; padding:8px 12px 22px; animation:fadeUp 1.1s ease both; }
     .eyebrow { color:var(--wine); letter-spacing:.18em; text-transform:uppercase; font:600 11px/1.5 Arial,sans-serif; }
-    h1 { color:var(--wine); font-size:clamp(30px, 7vw, 48px); font-weight:500; font-style:italic; margin:10px 0 8px; }
+    h1 { color:var(--wine); font-size:clamp(30px, 7vw, 48px); font-weight:500; font-style:italic; margin:10px 0 8px; animation:softGlow 3.5s ease-in-out infinite; }
     .intro p { max-width:560px; margin:0 auto; line-height:1.7; font-size:17px; }
-    .cover { display:block; width:100%; height:auto; border:7px solid #fffaf5; box-shadow:0 12px 34px #5c14252b; }
-    .video-section { margin:28px auto 0; padding:26px 18px 24px; text-align:center; background:#fffaf5e8; border:1px solid #d8b6a8; border-radius:18px; box-shadow:0 10px 28px #5c14251a; }
+    .intro p + p { animation:fadeUp 1.4s .25s ease both; }
+    .cover {
+      display:block; width:100%; height:auto; border:7px solid #fffaf5;
+      box-shadow:0 12px 34px #5c14252b; transform-origin:center;
+      animation:photoReveal 1.35s .2s cubic-bezier(.2,.75,.25,1) both;
+    }
+    .video-section {
+      margin:28px auto 0; padding:26px 18px 24px; text-align:center;
+      background:#fffaf5e8; border:1px solid #d8b6a8; border-radius:18px;
+      box-shadow:0 10px 28px #5c14251a; animation:fadeUp 1.2s .55s ease both;
+    }
     h2 { color:var(--wine); font-size:clamp(23px, 5vw, 31px); font-weight:500; font-style:italic; margin:0 0 8px; }
     .video-section p { margin:0 auto 18px; max-width:520px; line-height:1.6; }
-    video { display:block; width:100%; max-height:72vh; background:#170e11; border-radius:12px; }
-    .end { text-align:center; color:var(--wine); font-style:italic; font-size:18px; margin:24px 0 0; }
-    .heart { font-family:Arial,sans-serif; font-size:22px; }
+    .play-hint { display:inline-block; margin:0 auto 13px; color:var(--wine); font:600 12px/1.4 Arial,sans-serif; letter-spacing:.06em; animation:pulse 2s ease-in-out infinite; }
+    video { display:block; width:100%; max-height:72vh; background:#170e11; border-radius:12px; box-shadow:0 8px 22px #5c14252b; }
+    .end { text-align:center; color:var(--wine); font-style:italic; font-size:18px; margin:24px 0 0; animation:fadeUp 1.2s 1s ease both; }
+    .heart { display:inline-block; font-family:Arial,sans-serif; font-size:22px; animation:heartbeat 1.8s ease-in-out infinite; }
+    .floating-hearts { position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:0; }
+    .floating-hearts span {
+      position:absolute; bottom:-50px; color:#a43d55; opacity:0;
+      font:20px Arial,sans-serif; animation:floatHeart linear infinite;
+      text-shadow:0 2px 8px #8b344d22;
+    }
+    .floating-hearts span:nth-child(1) { left:8%; animation-duration:13s; animation-delay:0s; font-size:17px; }
+    .floating-hearts span:nth-child(2) { left:24%; animation-duration:16s; animation-delay:3s; font-size:13px; }
+    .floating-hearts span:nth-child(3) { left:47%; animation-duration:14s; animation-delay:1s; font-size:19px; }
+    .floating-hearts span:nth-child(4) { left:69%; animation-duration:17s; animation-delay:5s; font-size:15px; }
+    .floating-hearts span:nth-child(5) { left:88%; animation-duration:15s; animation-delay:2s; font-size:18px; }
+    @keyframes fadeUp { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes photoReveal { from { opacity:0; transform:scale(.965); } to { opacity:1; transform:scale(1); } }
+    @keyframes softGlow { 0%,100% { text-shadow:0 0 0 #a43d5500; } 50% { text-shadow:0 3px 18px #a43d5530; } }
+    @keyframes pulse { 0%,100% { transform:scale(1); opacity:.8; } 50% { transform:scale(1.045); opacity:1; } }
+    @keyframes heartbeat { 0%,100% { transform:scale(1); } 15% { transform:scale(1.18); } 30% { transform:scale(1); } 45% { transform:scale(1.12); } }
+    @keyframes floatHeart { 0% { transform:translateY(0) rotate(-12deg); opacity:0; } 12% { opacity:.38; } 85% { opacity:.25; } 100% { transform:translateY(-110vh) rotate(18deg); opacity:0; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation:none !important; transition:none !important; }
+    }
   </style>
 </head>
 <body>
+  <div class="floating-hearts" aria-hidden="true">
+    <span>♥</span><span>♡</span><span>♥</span><span>♡</span><span>♥</span>
+  </div>
   <main>
     <header class="intro">
       <div class="eyebrow">Un recuerdo para siempre</div>
@@ -41,12 +74,17 @@
     <section class="video-section">
       <h2>Rusy &amp; Hagi · Desde el 10/06/2026</h2>
       <p>Gracias por cada sonrisa, cada abrazo y cada momento compartido. Dale play y volvamos a vivirlo.</p>
+      <div class="play-hint">♥ UN RECUERDO PARA VOLVER A VIVIR ♥</div>
       <video controls playsinline preload="metadata" poster="assets/portada.webp">
-        <source src="assets/video.mp4?v=20261228-1508" type="video/mp4">
+        <source src="assets/video.mp4?v=animacion-1" type="video/mp4">
         Tu navegador no puede reproducir este video.
       </video>
       <div class="end">Con amor, Rusy y Hagi <span class="heart">♥</span></div>
     </section>
+  </main>
+</body>
+</html>
+
   </main>
 </body>
 </html>
