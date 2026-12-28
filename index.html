@@ -3,88 +3,111 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#5c1425">
-  <title>Rusy & Hagi · Nuestra historia de amor</title>
+  <meta name="theme-color" content="#511526">
+  <title>Para Rusy · De Hagi, con amor</title>
   <style>
-    :root { color-scheme: light; --wine:#741d32; --cream:#fff8f0; --ink:#4b2830; }
-    * { box-sizing:border-box; }
-    body {
-      margin:0; padding:28px 14px 44px; min-height:100vh; overflow-x:hidden;
-      background:radial-gradient(circle at top, #fffaf5 0, #f3dfd2 55%, #ead0c3 100%);
-      color:var(--ink); font-family:Georgia, "Times New Roman", serif;
-    }
-    main { position:relative; z-index:1; width:min(760px, 100%); margin:0 auto; }
-    .intro { text-align:center; padding:8px 12px 22px; animation:fadeUp 1.1s ease both; }
-    .eyebrow { color:var(--wine); letter-spacing:.18em; text-transform:uppercase; font:600 11px/1.5 Arial,sans-serif; }
-    h1 { color:var(--wine); font-size:clamp(30px, 7vw, 48px); font-weight:500; font-style:italic; margin:10px 0 8px; animation:softGlow 3.5s ease-in-out infinite; }
-    .intro p { max-width:560px; margin:0 auto; line-height:1.7; font-size:17px; }
-    .intro p + p { animation:fadeUp 1.4s .25s ease both; }
-    .cover {
-      display:block; width:100%; height:auto; border:7px solid #fffaf5;
-      box-shadow:0 12px 34px #5c14252b; transform-origin:center;
-      animation:photoReveal 1.35s .2s cubic-bezier(.2,.75,.25,1) both;
-    }
-    .video-section {
-      margin:28px auto 0; padding:26px 18px 24px; text-align:center;
-      background:#fffaf5e8; border:1px solid #d8b6a8; border-radius:18px;
-      box-shadow:0 10px 28px #5c14251a; animation:fadeUp 1.2s .55s ease both;
-    }
-    h2 { color:var(--wine); font-size:clamp(23px, 5vw, 31px); font-weight:500; font-style:italic; margin:0 0 8px; }
-    .video-section p { margin:0 auto 18px; max-width:520px; line-height:1.6; }
-    .play-hint { display:inline-block; margin:0 auto 13px; color:var(--wine); font:600 12px/1.4 Arial,sans-serif; letter-spacing:.06em; animation:pulse 2s ease-in-out infinite; }
-    video { display:block; width:100%; max-height:72vh; background:#170e11; border-radius:12px; box-shadow:0 8px 22px #5c14252b; }
-    .end { text-align:center; color:var(--wine); font-style:italic; font-size:18px; margin:24px 0 0; animation:fadeUp 1.2s 1s ease both; }
-    .heart { display:inline-block; font-family:Arial,sans-serif; font-size:22px; animation:heartbeat 1.8s ease-in-out infinite; }
-    .floating-hearts { position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:0; }
-    .floating-hearts span {
-      position:absolute; bottom:-50px; color:#a43d55; opacity:0;
-      font:20px Arial,sans-serif; animation:floatHeart linear infinite;
-      text-shadow:0 2px 8px #8b344d22;
-    }
-    .floating-hearts span:nth-child(1) { left:8%; animation-duration:13s; animation-delay:0s; font-size:17px; }
-    .floating-hearts span:nth-child(2) { left:24%; animation-duration:16s; animation-delay:3s; font-size:13px; }
-    .floating-hearts span:nth-child(3) { left:47%; animation-duration:14s; animation-delay:1s; font-size:19px; }
-    .floating-hearts span:nth-child(4) { left:69%; animation-duration:17s; animation-delay:5s; font-size:15px; }
-    .floating-hearts span:nth-child(5) { left:88%; animation-duration:15s; animation-delay:2s; font-size:18px; }
-    @keyframes fadeUp { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
-    @keyframes photoReveal { from { opacity:0; transform:scale(.965); } to { opacity:1; transform:scale(1); } }
-    @keyframes softGlow { 0%,100% { text-shadow:0 0 0 #a43d5500; } 50% { text-shadow:0 3px 18px #a43d5530; } }
-    @keyframes pulse { 0%,100% { transform:scale(1); opacity:.8; } 50% { transform:scale(1.045); opacity:1; } }
-    @keyframes heartbeat { 0%,100% { transform:scale(1); } 15% { transform:scale(1.18); } 30% { transform:scale(1); } 45% { transform:scale(1.12); } }
-    @keyframes floatHeart { 0% { transform:translateY(0) rotate(-12deg); opacity:0; } 12% { opacity:.38; } 85% { opacity:.25; } 100% { transform:translateY(-110vh) rotate(18deg); opacity:0; } }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation:none !important; transition:none !important; }
-    }
+    :root{--wine:#721d35;--deep:#39101e;--rose:#b65b70;--cream:#fff8f1;--ink:#4c2a31;--gold:#d8b27b}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;min-height:100vh;overflow-x:hidden;color:var(--ink);font-family:Georgia,"Times New Roman",serif;background:linear-gradient(145deg,#f8e9df,#fff9f2 48%,#eed6d0)}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.22;background-image:radial-gradient(#a96a6a .65px,transparent .65px);background-size:17px 17px}
+    .petals{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+    .petals span{position:absolute;top:-35px;color:#a83e59;opacity:0;font:19px Georgia,serif;animation:fall linear infinite}
+    .petals span:nth-child(1){left:8%;animation-duration:15s}.petals span:nth-child(2){left:25%;animation-duration:18s;animation-delay:3s}
+    .petals span:nth-child(3){left:47%;animation-duration:16s;animation-delay:6s}.petals span:nth-child(4){left:72%;animation-duration:19s;animation-delay:1s}
+    .petals span:nth-child(5){left:91%;animation-duration:14s;animation-delay:4s}
+    .intro-screen{position:relative;z-index:4;min-height:100svh;display:grid;place-items:center;padding:26px 18px;transition:opacity .9s ease,transform .9s ease}
+    .intro-card{width:min(560px,100%);padding:38px 25px 34px;text-align:center;background:linear-gradient(145deg,#fffaf5f5,#f7e6e0f5);border:1px solid #d9b6aa;border-radius:24px;box-shadow:0 22px 65px #4b14272b;position:relative;overflow:hidden}
+    .intro-card:before,.intro-card:after{content:"";position:absolute;width:150px;height:150px;border:1px solid #d8b27b66;border-radius:50%;pointer-events:none}
+    .intro-card:before{top:-95px;left:-80px}.intro-card:after{bottom:-105px;right:-75px}
+    .tiny{font:600 10px Arial,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#98616b}
+    .intro-heart{font-size:34px;color:var(--wine);margin:16px 0 4px;display:inline-block;animation:heartbeat 1.8s infinite}
+    .intro-card h1{font-size:clamp(39px,9vw,58px);line-height:1.08;font-style:italic;font-weight:500;color:var(--wine);margin:8px 0}
+    .intro-date{font:13px Arial,sans-serif;letter-spacing:.16em;color:#91616a}
+    .dedication{max-width:430px;margin:24px auto 26px;font-size:clamp(17px,4vw,20px);font-style:italic;line-height:1.75;color:#5a3941}
+    .dedication strong{color:var(--wine);font-weight:600}
+    .open-btn{border:0;border-radius:999px;padding:15px 25px;background:linear-gradient(135deg,#8b2944,#5c172b);color:white;font:600 12px Arial,sans-serif;letter-spacing:.1em;box-shadow:0 8px 22px #721d3540;cursor:pointer;animation:buttonPulse 2.5s infinite}
+    .open-btn span{font-size:17px;vertical-align:-2px;margin-left:7px}
+    .from{margin:19px 0 0;color:#9b6870;font-size:14px;font-style:italic}
+    .main{position:relative;z-index:2;width:min(780px,100%);margin:auto;padding:26px 15px 50px;opacity:0;transform:translateY(24px);pointer-events:none;display:none}
+    body.opened .intro-screen{opacity:0;transform:translateY(-22px);pointer-events:none;position:absolute;inset:0;min-height:100svh;width:100%}
+    body.opened .main{display:block;animation:reveal .9s .15s both;pointer-events:auto}
+    .hero{text-align:center;padding:12px 12px 25px}
+    .eyebrow{font:600 10px Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#9b5965}
+    .hero h2{margin:11px 0 6px;color:var(--wine);font-size:clamp(42px,10vw,68px);font-weight:500;font-style:italic}
+    .date{font-size:15px;letter-spacing:.12em;color:#87505a}
+    .hero p{max-width:570px;margin:18px auto 0;font-size:17px;line-height:1.75}
+    .cover-wrap{position:relative;max-width:740px;margin:auto}
+    .cover{display:block;width:100%;height:auto;border:7px solid #fffdf9;box-shadow:0 18px 42px #5b17292a}
+    .note,.video-card{margin:29px auto 0;padding:26px 21px;text-align:center;background:#fffaf4ed;border:1px solid #e3c9b9;border-radius:19px;box-shadow:0 12px 32px #6c26301a}
+    .note h3,.video-card h3{margin:0 0 10px;color:var(--wine);font-size:clamp(25px,5.5vw,33px);font-weight:500;font-style:italic}
+    .note p,.video-card p{max-width:550px;margin:0 auto;font-size:17px;line-height:1.8}
+    .note .quote{margin-top:15px;color:var(--wine);font-style:italic}
+    .video-card{background:linear-gradient(150deg,#fffaf5,#f8e8e2)}
+    .watch{display:inline-block;margin:0 auto 14px;padding:9px 16px;color:#fff;background:var(--wine);border-radius:999px;font:600 11px Arial,sans-serif;letter-spacing:.1em}
+    video{display:block;width:100%;max-height:72vh;background:#1a1013;border-radius:13px;box-shadow:0 10px 24px #42132235}
+    .end{margin:22px 0 0;color:var(--wine);font-size:20px;font-style:italic}
+    .heart{display:inline-block;animation:heartbeat 1.7s infinite}
+    .footer{text-align:center;margin:25px 0 0;color:#956a6b;font:10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+    @keyframes reveal{to{opacity:1;transform:translateY(0)}}
+    @keyframes heartbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.2)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+    @keyframes buttonPulse{0%,100%{transform:scale(1);box-shadow:0 8px 22px #721d3540}50%{transform:scale(1.04);box-shadow:0 10px 27px #721d355c}}
+    @keyframes fall{0%{transform:translate3d(0,-30px,0) rotate(0);opacity:0}12%{opacity:.42}85%{opacity:.3}100%{transform:translate3d(42px,110vh,0) rotate(280deg);opacity:0}}
+    @media(max-width:520px){.intro-card{padding:32px 19px}.main{padding:18px 10px 38px}.note,.video-card{padding:23px 14px}.cover{border-width:5px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
   </style>
 </head>
 <body>
-  <div class="floating-hearts" aria-hidden="true">
-    <span>♥</span><span>♡</span><span>♥</span><span>♡</span><span>♥</span>
-  </div>
-  <main>
-    <header class="intro">
+  <div class="petals" aria-hidden="true"><span>♥</span><span>♡</span><span>♥</span><span>♡</span><span>♥</span></div>
+
+  <section class="intro-screen" id="welcome">
+    <div class="intro-card">
+      <div class="tiny">Una sorpresa hecha con amor</div>
+      <div class="intro-heart">♥</div>
+      <h1>Para Rusy</h1>
+      <div class="intro-date">10 · 06 · 2026</div>
+      <p class="dedication">No necesito que nuestra historia sea perfecta; quiero que sea <strong>nuestra</strong>, con cariño, confianza, paciencia y ganas de elegirnos. Gracias por llegar a mi vida y hacerla más bonita con tu presencia.</p>
+      <button class="open-btn" id="openStory" type="button">TENGO ALGO ESPECIAL PARA TI <span>♥</span></button>
+      <p class="from">Con todo mi cariño, Hagi</p>
+    </div>
+  </section>
+
+  <main class="main" id="story">
+    <header class="hero">
       <div class="eyebrow">Un recuerdo para siempre</div>
-      <h1>Rusy &amp; Hagi</h1>
-      <p>10 de junio de 2026 · El comienzo de nuestra historia</p>
-      <p>Hay momentos que merecen volver a vivirse. Esta es una pequeña parte de nuestra historia. ❤️</p>
+      <h2>Rusy &amp; Hagi</h2>
+      <div class="date">Nuestra historia comenzó el 10 de junio de 2026</div>
+      <p>Hay encuentros que no se planean, pero terminan convirtiéndose en los recuerdos más bonitos. Esta es una pequeña parte de nuestra historia. ❤️</p>
     </header>
-
-    <img class="cover" src="assets/portada.webp" alt="Collage romántico de nuestra historia de amor">
-
-    <section class="video-section">
-      <h2>Rusy &amp; Hagi · Desde el 10/06/2026</h2>
-      <p>Gracias por cada sonrisa, cada abrazo y cada momento compartido. Dale play y volvamos a vivirlo.</p>
-      <div class="play-hint">♥ UN RECUERDO PARA VOLVER A VIVIR ♥</div>
+    <div class="cover-wrap">
+      <img class="cover" src="assets/portada.webp" alt="Collage de recuerdos de Rusy y Hagi">
+    </div>
+    <section class="note">
+      <h3>Una historia inesperada…</h3>
+      <p>Desde aquel día, cada sonrisa, cada abrazo y cada instante fue sumando páginas a esta historia. Gracias por tu compañía, tu confianza, tu cariño y por todo lo bonito que todavía nos espera.</p>
+      <p class="quote">“Me encanta seguir escribiendo esta historia contigo.” <span class="heart">♥</span></p>
+    </section>
+    <section class="video-card">
+      <h3>Volvamos a vivirlo</h3>
+      <p>Presiona reproducir y guarda este momento cerquita del corazón.</p>
+      <div class="watch">♥ NUESTRO VIDEO ♥</div>
       <video controls playsinline preload="metadata" poster="assets/portada.webp">
-        <source src="assets/video.mp4?v=animacion-1" type="video/mp4">
+        <source src="assets/video.mp4?v=dedicatoria-1" type="video/mp4">
         Tu navegador no puede reproducir este video.
       </video>
-      <div class="end">Con amor, Rusy y Hagi <span class="heart">♥</span></div>
+      <div class="end">Con amor, Rusy &amp; Hagi <span class="heart">♥</span></div>
     </section>
+    <div class="footer">Hecho con amor · 10 de junio de 2026</div>
   </main>
+
+  <script>
+    document.getElementById("openStory").addEventListener("click", function () {
+      document.body.classList.add("opened");
+      window.setTimeout(function () {
+        document.getElementById("story").scrollIntoView({behavior:"smooth", block:"start"});
+      }, 180);
+    });
+  </script>
 </body>
 </html>
 
-  </main>
-</body>
-</html>
